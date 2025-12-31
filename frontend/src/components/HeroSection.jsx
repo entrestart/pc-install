@@ -76,7 +76,7 @@ const HeroSection = () => {
             {/* Main Image */}
             <div className="relative rounded-2xl overflow-hidden shadow-2xl">
               <img
-                src="https://images.unsplash.com/photo-1547082299-de196ea013d6?w=800&h=600&fit=crop&auto=format"
+                src="https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?w=800&h=600&fit=crop&auto=format"
                 alt="Bureau avec ordinateurs professionnels"
                 className="w-full h-auto object-cover"
               />
