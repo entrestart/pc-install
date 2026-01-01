@@ -81,7 +81,7 @@ const ServiceDetail = () => {
               <div className="flex flex-wrap gap-4">
                 <Button 
                   className="bg-white text-gray-900 hover:bg-gray-100 font-semibold px-6 py-3 rounded-lg flex items-center gap-2 h-auto"
-                  onClick={() => navigate('/#contact')}
+                  onClick={() => { navigate('/contact'); window.scrollTo(0, 0); }}
                 >
                   <FileText className="w-5 h-5" />
                   Demander un devis
@@ -89,7 +89,7 @@ const ServiceDetail = () => {
                 <Button 
                   variant="outline"
                   className="border-2 border-white text-white hover:bg-white/10 font-semibold px-6 py-3 rounded-lg flex items-center gap-2 h-auto"
-                  onClick={() => navigate('/#contact')}
+                  onClick={() => { navigate('/contact'); window.scrollTo(0, 0); }}
                 >
                   <Phone className="w-5 h-5" />
                   Nous contacter
@@ -168,7 +168,7 @@ const ServiceDetail = () => {
                 </p>
                 <Button 
                   className={`w-full ${index === 1 ? 'bg-white text-gray-900 hover:bg-gray-100' : 'bg-blue-500 hover:bg-blue-600 text-white'}`}
-                  onClick={() => navigate('/#contact')}
+                  onClick={() => { navigate('/contact'); window.scrollTo(0, 0); }}
                 >
                   Demander un devis
                 </Button>
