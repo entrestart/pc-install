@@ -155,7 +155,7 @@ const ContactPage = () => {
             {/* Right - Contact Info Cards */}
             <div className="lg:col-span-2 space-y-4">
               {/* Phone Card */}
-              <div className="bg-white rounded-xl p-5 shadow-sm border border-gray-100">
+              <div id="telephone" className="bg-white rounded-xl p-5 shadow-sm border border-gray-100">
                 <div className="flex items-start gap-4">
                   <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center flex-shrink-0">
                     <Phone className="w-6 h-6 text-blue-500" />
