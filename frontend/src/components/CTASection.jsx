@@ -1,24 +1,16 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FileText, Phone } from 'lucide-react';
 import { Button } from './ui/button';
+import { contactInfo } from '../data/mock';
 
 const CTASection = () => {
   const navigate = useNavigate();
+  const [showPhone, setShowPhone] = useState(false);
 
   const goToContact = () => {
     navigate('/contact');
     window.scrollTo(0, 0);
-  };
-
-  const goToPhone = () => {
-    navigate('/contact');
-    setTimeout(() => {
-      const phoneSection = document.getElementById('telephone');
-      if (phoneSection) {
-        phoneSection.scrollIntoView({ behavior: 'smooth' });
-      }
-    }, 100);
   };
 
   return (
@@ -39,14 +31,25 @@ const CTASection = () => {
             <FileText className="w-5 h-5" />
             Demander un devis gratuit
           </Button>
-          <Button 
-            variant="outline"
-            className="border-2 border-white text-white hover:bg-white/10 font-semibold px-6 py-3 rounded-full flex items-center gap-2 h-auto transition-all duration-200"
-            onClick={goToPhone}
-          >
-            <Phone className="w-5 h-5" />
-            Appelez-nous
-          </Button>
+          
+          {showPhone ? (
+            <a 
+              href={`tel:${contactInfo.phone}`}
+              className="border-2 border-white bg-white text-blue-600 font-semibold px-6 py-3 rounded-full flex items-center gap-2 h-auto transition-all duration-200 hover:bg-blue-50"
+            >
+              <Phone className="w-5 h-5" />
+              {contactInfo.phone}
+            </a>
+          ) : (
+            <Button 
+              variant="outline"
+              className="border-2 border-white text-white hover:bg-white/10 font-semibold px-6 py-3 rounded-full flex items-center gap-2 h-auto transition-all duration-200"
+              onClick={() => setShowPhone(true)}
+            >
+              <Phone className="w-5 h-5" />
+              Appelez-nous
+            </Button>
+          )}
         </div>
       </div>
     </section>
