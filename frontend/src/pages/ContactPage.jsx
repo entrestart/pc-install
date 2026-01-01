@@ -146,7 +146,6 @@ const ContactPage = () => {
                           <Checkbox
                             id={option.value}
                             checked={formData.services.includes(option.value)}
-                            onCheckedChange={() => handleServiceToggle(option.value)}
                           />
                           <label 
                             htmlFor={option.value} 
