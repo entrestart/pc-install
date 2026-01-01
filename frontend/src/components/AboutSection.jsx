@@ -1,8 +1,16 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Info, ArrowRight } from 'lucide-react';
 import { Button } from './ui/button';
 
 const AboutSection = () => {
+  const navigate = useNavigate();
+
+  const goToContact = () => {
+    navigate('/contact');
+    window.scrollTo(0, 0);
+  };
+
   return (
     <section id="about" className="py-16 lg:py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
