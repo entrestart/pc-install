@@ -1,8 +1,16 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { FileText, ArrowRight, CheckCircle2, Zap, Headphones } from 'lucide-react';
 import { Button } from './ui/button';
 
 const HeroSection = () => {
+  const navigate = useNavigate();
+
+  const goToContact = () => {
+    navigate('/contact');
+    window.scrollTo(0, 0);
+  };
+
   return (
     <section className="relative bg-gradient-to-b from-blue-50/50 to-white py-12 lg:py-20 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
