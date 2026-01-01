@@ -5,25 +5,24 @@ import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Textarea } from '../components/ui/textarea';
 import { Label } from '../components/ui/label';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '../components/ui/select';
+import { Checkbox } from '../components/ui/checkbox';
 import { contactInfo, serviceOptions } from '../data/mock';
 import { toast } from 'sonner';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import axios from 'axios';
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
 
 const ContactPage = () => {
   const navigate = useNavigate();
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
-    service: '',
+    services: [],
     message: ''
   });
 
@@ -32,15 +31,35 @@ const ContactPage = () => {
     setFormData(prev => ({ ...prev, [name]: value }));
   };
 
-  const handleServiceChange = (value) => {
-    setFormData(prev => ({ ...prev, service: value }));
+  const handleServiceToggle = (serviceValue) => {
+    setFormData(prev => ({
+      ...prev,
+      services: prev.services.includes(serviceValue)
+        ? prev.services.filter(s => s !== serviceValue)
+        : [...prev.services, serviceValue]
+    }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Mock submission
-    toast.success('Votre demande a été envoyée avec succès !');
-    setFormData({ name: '', email: '', phone: '', service: '', message: '' });
+    
+    if (formData.services.length === 0) {
+      toast.error('Veuillez sélectionner au moins un service');
+      return;
+    }
+
+    setIsSubmitting(true);
+    
+    try {
+      await axios.post(`${API}/contact`, formData);
+      toast.success('Votre demande a été envoyée avec succès ! Nous vous recontacterons sous 24h.');
+      setFormData({ name: '', email: '', phone: '', services: [], message: '' });
+    } catch (error) {
+      console.error('Error submitting form:', error);
+      toast.error('Une erreur est survenue. Veuillez réessayer.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -112,19 +131,32 @@ const ContactPage = () => {
                   </div>
 
                   <div>
-                    <Label htmlFor="service" className="text-gray-700 font-medium">Service souhaité *</Label>
-                    <Select value={formData.service} onValueChange={handleServiceChange}>
-                      <SelectTrigger className="mt-1.5">
-                        <SelectValue placeholder="Sélectionnez un service" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {serviceOptions.map((option) => (
-                          <SelectItem key={option.value} value={option.value}>
+                    <Label className="text-gray-700 font-medium mb-3 block">Services souhaités *</Label>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
+                      {serviceOptions.map((option) => (
+                        <div 
+                          key={option.value}
+                          className={`flex items-center space-x-3 p-3 rounded-lg border cursor-pointer transition-all ${
+                            formData.services.includes(option.value)
+                              ? 'border-blue-500 bg-blue-50'
+                              : 'border-gray-200 hover:border-gray-300'
+                          }`}
+                          onClick={() => handleServiceToggle(option.value)}
+                        >
+                          <Checkbox
+                            id={option.value}
+                            checked={formData.services.includes(option.value)}
+                            onCheckedChange={() => handleServiceToggle(option.value)}
+                          />
+                          <label 
+                            htmlFor={option.value} 
+                            className="text-sm font-medium text-gray-700 cursor-pointer flex-1"
+                          >
                             {option.label}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
+                          </label>
+                        </div>
+                      ))}
+                    </div>
                   </div>
 
                   <div>
@@ -143,10 +175,20 @@ const ContactPage = () => {
 
                   <Button 
                     type="submit"
-                    className="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-3 rounded-lg flex items-center justify-center gap-2 h-auto transition-all duration-200"
+                    disabled={isSubmitting}
+                    className="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-3 rounded-lg flex items-center justify-center gap-2 h-auto transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    <Send className="w-5 h-5" />
-                    Envoyer ma demande
+                    {isSubmitting ? (
+                      <>
+                        <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                        Envoi en cours...
+                      </>
+                    ) : (
+                      <>
+                        <Send className="w-5 h-5" />
+                        Envoyer ma demande
+                      </>
+                    )}
                   </Button>
                 </form>
               </div>
