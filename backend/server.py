@@ -1,11 +1,11 @@
-from fastapi import FastAPI, APIRouter
+from fastapi import FastAPI, APIRouter, HTTPException
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import logging
 from pathlib import Path
-from pydantic import BaseModel, Field, ConfigDict
+from pydantic import BaseModel, Field, ConfigDict, EmailStr
 from typing import List
 import uuid
 from datetime import datetime, timezone
@@ -37,6 +37,28 @@ class StatusCheck(BaseModel):
 class StatusCheckCreate(BaseModel):
     client_name: str
 
+
+# Contact Request Models
+class ContactRequestCreate(BaseModel):
+    name: str
+    email: EmailStr
+    phone: str
+    services: List[str]
+    message: str
+
+class ContactRequest(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    name: str
+    email: str
+    phone: str
+    services: List[str]
+    message: str
+    status: str = "pending"  # pending, contacted, completed
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
 async def root():
@@ -65,6 +87,52 @@ async def get_status_checks():
             check['timestamp'] = datetime.fromisoformat(check['timestamp'])
     
     return status_checks
+
+
+# Contact Request Routes
+@api_router.post("/contact", response_model=ContactRequest)
+async def create_contact_request(input: ContactRequestCreate):
+    """Create a new contact request / quote request"""
+    try:
+        contact_dict = input.model_dump()
+        contact_obj = ContactRequest(**contact_dict)
+        
+        # Convert to dict and serialize datetime to ISO string for MongoDB
+        doc = contact_obj.model_dump()
+        doc['created_at'] = doc['created_at'].isoformat()
+        
+        await db.contact_requests.insert_one(doc)
+        logger.info(f"New contact request created: {contact_obj.id} from {contact_obj.email}")
+        return contact_obj
+    except Exception as e:
+        logger.error(f"Error creating contact request: {e}")
+        raise HTTPException(status_code=500, detail="Erreur lors de l'envoi de la demande")
+
+@api_router.get("/contact", response_model=List[ContactRequest])
+async def get_contact_requests():
+    """Get all contact requests (for admin purposes)"""
+    contact_requests = await db.contact_requests.find({}, {"_id": 0}).to_list(1000)
+    
+    # Convert ISO string timestamps back to datetime objects
+    for request in contact_requests:
+        if isinstance(request.get('created_at'), str):
+            request['created_at'] = datetime.fromisoformat(request['created_at'])
+    
+    return contact_requests
+
+@api_router.get("/contact/{request_id}", response_model=ContactRequest)
+async def get_contact_request(request_id: str):
+    """Get a specific contact request by ID"""
+    contact_request = await db.contact_requests.find_one({"id": request_id}, {"_id": 0})
+    
+    if not contact_request:
+        raise HTTPException(status_code=404, detail="Demande non trouvée")
+    
+    if isinstance(contact_request.get('created_at'), str):
+        contact_request['created_at'] = datetime.fromisoformat(contact_request['created_at'])
+    
+    return contact_request
+
 
 # Include the router in the main app
 app.include_router(api_router)
