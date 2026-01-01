@@ -9,9 +9,9 @@ import ServicesSection from "./components/ServicesSection";
 import CTASection from "./components/CTASection";
 import AboutSection from "./components/AboutSection";
 import BenefitsSection from "./components/BenefitsSection";
-import ContactSection from "./components/ContactSection";
 import Footer from "./components/Footer";
 import ServiceDetail from "./pages/ServiceDetail";
+import ContactPage from "./pages/ContactPage";
 
 const HomePage = () => {
   return (
@@ -23,7 +23,6 @@ const HomePage = () => {
         <CTASection />
         <AboutSection />
         <BenefitsSection />
-        <ContactSection />
       </main>
       <Footer />
     </div>
@@ -37,6 +36,7 @@ function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/services/:slug" element={<ServiceDetail />} />
+          <Route path="/contact" element={<ContactPage />} />
         </Routes>
       </BrowserRouter>
       <Toaster position="top-right" richColors />
