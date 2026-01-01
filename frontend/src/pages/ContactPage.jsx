@@ -1,11 +1,9 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Phone, Mail, Clock, CheckCircle2, Send } from 'lucide-react';
+import { Phone, Mail, Clock, CheckCircle2, Send, Check } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Textarea } from '../components/ui/textarea';
 import { Label } from '../components/ui/label';
-import { Checkbox } from '../components/ui/checkbox';
 import { contactInfo, serviceOptions } from '../data/mock';
 import { toast } from 'sonner';
 import Header from '../components/Header';
@@ -16,7 +14,6 @@ const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
 const ContactPage = () => {
-  const navigate = useNavigate();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
@@ -32,12 +29,15 @@ const ContactPage = () => {
   };
 
   const handleServiceToggle = (serviceValue) => {
-    setFormData(prev => ({
-      ...prev,
-      services: prev.services.includes(serviceValue)
-        ? prev.services.filter(s => s !== serviceValue)
-        : [...prev.services, serviceValue]
-    }));
+    setFormData(prev => {
+      const isSelected = prev.services.includes(serviceValue);
+      return {
+        ...prev,
+        services: isSelected
+          ? prev.services.filter(s => s !== serviceValue)
+          : [...prev.services, serviceValue]
+      };
+    });
   };
 
   const handleSubmit = async (e) => {
@@ -133,28 +133,32 @@ const ContactPage = () => {
                   <div>
                     <Label className="text-gray-700 font-medium mb-3 block">Services souhaités *</Label>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
-                      {serviceOptions.map((option) => (
-                        <div 
-                          key={option.value}
-                          className={`flex items-center space-x-3 p-3 rounded-lg border cursor-pointer transition-all ${
-                            formData.services.includes(option.value)
-                              ? 'border-blue-500 bg-blue-50'
-                              : 'border-gray-200 hover:border-gray-300'
-                          }`}
-                          onClick={() => handleServiceToggle(option.value)}
-                        >
-                          <Checkbox
-                            id={option.value}
-                            checked={formData.services.includes(option.value)}
-                          />
-                          <label 
-                            htmlFor={option.value} 
-                            className="text-sm font-medium text-gray-700 cursor-pointer flex-1"
+                      {serviceOptions.map((option) => {
+                        const isSelected = formData.services.includes(option.value);
+                        return (
+                          <button
+                            type="button"
+                            key={option.value}
+                            onClick={() => handleServiceToggle(option.value)}
+                            className={`flex items-center gap-3 p-3 rounded-lg border text-left transition-all ${
+                              isSelected
+                                ? 'border-blue-500 bg-blue-50'
+                                : 'border-gray-200 hover:border-gray-300 bg-white'
+                            }`}
                           >
-                            {option.label}
-                          </label>
-                        </div>
-                      ))}
+                            <div className={`w-5 h-5 rounded border-2 flex items-center justify-center flex-shrink-0 transition-all ${
+                              isSelected
+                                ? 'border-blue-500 bg-blue-500'
+                                : 'border-gray-300'
+                            }`}>
+                              {isSelected && <Check className="w-3 h-3 text-white" />}
+                            </div>
+                            <span className="text-sm font-medium text-gray-700">
+                              {option.label}
+                            </span>
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
 
