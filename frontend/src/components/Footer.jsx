@@ -14,7 +14,7 @@ const Footer = () => {
               <div className="w-9 h-9 bg-blue-500 rounded-lg flex items-center justify-center">
                 <Monitor className="w-5 h-5 text-white" />
               </div>
-              <span className="text-xl font-bold">TechInstall Pro</span>
+              <span className="text-xl font-bold">PC Install</span>
             </a>
             <p className="text-gray-400 text-sm leading-relaxed">
               Votre partenaire de confiance pour l'installation et le support informatique professionnel.
@@ -90,7 +90,7 @@ const Footer = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-gray-400 text-sm">
-              © 2024 TechInstall Pro. Tous droits réservés.
+              © 2024 PC Install. Tous droits réservés.
             </p>
             <div className="flex gap-6 text-sm">
               <a href="#" className="text-gray-400 hover:text-white transition-colors duration-200">

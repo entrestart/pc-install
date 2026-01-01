@@ -48,7 +48,7 @@ const AboutSection = () => {
                 <p className="text-gray-600 text-sm">Satisfaction client</p>
               </div>
               <div className="bg-gray-50 rounded-xl px-6 py-4 border border-gray-100">
-                <p className="text-3xl lg:text-4xl font-bold text-blue-500">24/7</p>
+                <p className="text-3xl lg:text-4xl font-bold text-blue-500">7j/7</p>
                 <p className="text-gray-600 text-sm">Support disponible</p>
               </div>
             </div>
