@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Monitor, Printer, Phone, Network, Wrench, Shield, CheckCircle2, ArrowRight } from 'lucide-react';
 import { services } from '../data/mock';
 
@@ -38,13 +39,13 @@ const ServiceCard = ({ service }) => {
       </ul>
 
       {/* Link */}
-      <a 
-        href="#" 
+      <Link 
+        to={`/services/${service.slug}`}
         className={`inline-flex items-center gap-2 ${service.iconColor} font-semibold text-sm group-hover:gap-3 transition-all duration-200`}
       >
         En savoir plus
         <ArrowRight className="w-4 h-4" />
-      </a>
+      </Link>
     </div>
   );
 };
