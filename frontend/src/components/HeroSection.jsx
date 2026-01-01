@@ -60,7 +60,7 @@ const HeroSection = () => {
               <div className="bg-green-500 text-white px-4 py-2 rounded-full flex items-center gap-2 shadow-lg">
                 <Headphones className="w-4 h-4" />
                 <div className="text-sm">
-                  <span className="font-semibold">Support 24/7</span>
+                  <span className="font-semibold">Support 7j/7</span>
                   <br />
                   <span className="text-green-100 text-xs">Toujours disponible</span>
                 </div>
