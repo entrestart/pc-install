@@ -222,7 +222,7 @@ async def get_status_checks():
 
 # Contact Request Routes
 @api_router.post("/contact", response_model=ContactRequest)
-async def create_contact_request(input: ContactRequestCreate):
+async def create_contact_request(input: ContactRequestCreate, background_tasks: BackgroundTasks):
     """Create a new contact request / quote request"""
     try:
         contact_dict = input.model_dump()
@@ -234,6 +234,10 @@ async def create_contact_request(input: ContactRequestCreate):
         
         await db.contact_requests.insert_one(doc)
         logger.info(f"New contact request created: {contact_obj.id} from {contact_obj.email}")
+        
+        # Send email notification in background
+        background_tasks.add_task(send_contact_email, contact_dict)
+        
         return contact_obj
     except Exception as e:
         logger.error(f"Error creating contact request: {e}")
