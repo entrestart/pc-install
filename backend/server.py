@@ -1,12 +1,15 @@
-from fastapi import FastAPI, APIRouter, HTTPException
+from fastapi import FastAPI, APIRouter, HTTPException, BackgroundTasks
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import logging
+import smtplib
+from email.mime.text import MIMEText
+from email.mime.multipart import MIMEMultipart
 from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict, EmailStr
-from typing import List
+from typing import List, Optional
 import uuid
 from datetime import datetime, timezone
 
@@ -19,11 +22,139 @@ mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
+# SMTP Configuration
+SMTP_HOST = os.environ.get('SMTP_HOST', '')
+SMTP_PORT = int(os.environ.get('SMTP_PORT', 587))
+SMTP_USERNAME = os.environ.get('SMTP_USERNAME', '')
+SMTP_PASSWORD = os.environ.get('SMTP_PASSWORD', '')
+SMTP_FROM_EMAIL = os.environ.get('SMTP_FROM_EMAIL', '')
+CONTACT_EMAIL = os.environ.get('CONTACT_EMAIL', '')
+
 # Create the main app without a prefix
 app = FastAPI()
 
 # Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")
+
+# Configure logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+)
+logger = logging.getLogger(__name__)
+
+
+# Service labels mapping
+SERVICE_LABELS = {
+    "installation-pc": "Installation PC",
+    "installation-imprimantes": "Installation Imprimantes",
+    "telephonie-ip": "Téléphonie IP",
+    "mise-en-reseau": "Mise en Réseau",
+    "depannage": "Dépannage & Support",
+    "maintenance": "Maintenance Préventive"
+}
+
+
+def send_contact_email(contact: dict):
+    """Send email notification for new contact request"""
+    if not all([SMTP_HOST, SMTP_USERNAME, SMTP_PASSWORD, CONTACT_EMAIL]):
+        logger.warning("SMTP not configured, skipping email notification")
+        return False
+    
+    try:
+        # Format services list
+        services_list = [SERVICE_LABELS.get(s, s) for s in contact['services']]
+        services_formatted = ", ".join(services_list)
+        
+        # Create email content
+        subject = f"🔔 Nouvelle demande de contact - {contact['name']}"
+        
+        html_content = f"""
+        <html>
+        <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
+            <div style="max-width: 600px; margin: 0 auto; padding: 20px;">
+                <div style="background: linear-gradient(135deg, #3b82f6, #2563eb); padding: 20px; border-radius: 10px 10px 0 0;">
+                    <h1 style="color: white; margin: 0; font-size: 24px;">📧 Nouvelle demande de contact</h1>
+                </div>
+                
+                <div style="background: #f8fafc; padding: 20px; border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 10px 10px;">
+                    <h2 style="color: #1e40af; margin-top: 0;">Informations du contact</h2>
+                    
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <tr>
+                            <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; font-weight: bold; width: 140px;">👤 Nom</td>
+                            <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0;">{contact['name']}</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; font-weight: bold;">📧 Email</td>
+                            <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0;">
+                                <a href="mailto:{contact['email']}" style="color: #3b82f6;">{contact['email']}</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; font-weight: bold;">📞 Téléphone</td>
+                            <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0;">
+                                <a href="tel:{contact['phone']}" style="color: #3b82f6;">{contact['phone']}</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; font-weight: bold;">🛠️ Services</td>
+                            <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0;">{services_formatted}</td>
+                        </tr>
+                    </table>
+                    
+                    <h3 style="color: #1e40af; margin-top: 20px;">💬 Message</h3>
+                    <div style="background: white; padding: 15px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                        {contact['message'].replace(chr(10), '<br>')}
+                    </div>
+                    
+                    <p style="color: #64748b; font-size: 12px; margin-top: 20px; text-align: center;">
+                        Demande reçue le {datetime.now().strftime('%d/%m/%Y à %H:%M')}
+                    </p>
+                </div>
+            </div>
+        </body>
+        </html>
+        """
+        
+        text_content = f"""
+        Nouvelle demande de contact - PC Install
+        
+        Nom: {contact['name']}
+        Email: {contact['email']}
+        Téléphone: {contact['phone']}
+        Services souhaités: {services_formatted}
+        
+        Message:
+        {contact['message']}
+        
+        ---
+        Demande reçue le {datetime.now().strftime('%d/%m/%Y à %H:%M')}
+        """
+        
+        # Create message
+        msg = MIMEMultipart('alternative')
+        msg['Subject'] = subject
+        msg['From'] = f"PC Install <{SMTP_FROM_EMAIL}>"
+        msg['To'] = CONTACT_EMAIL
+        msg['Reply-To'] = contact['email']
+        
+        # Attach both plain text and HTML versions
+        msg.attach(MIMEText(text_content, 'plain', 'utf-8'))
+        msg.attach(MIMEText(html_content, 'html', 'utf-8'))
+        
+        # Send email
+        with smtplib.SMTP(SMTP_HOST, SMTP_PORT) as server:
+            server.starttls()
+            server.login(SMTP_USERNAME, SMTP_PASSWORD)
+            server.send_message(msg)
+        
+        logger.info(f"Email notification sent for contact request from {contact['email']}")
+        return True
+        
+    except Exception as e:
+        logger.error(f"Failed to send email notification: {e}")
+        return False
 
 
 # Define Models
