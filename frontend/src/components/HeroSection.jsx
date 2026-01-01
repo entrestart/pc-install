@@ -9,12 +9,6 @@ const HeroSection = () => {
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left Content */}
           <div className="space-y-6">
-            {/* Badge */}
-            <div className="inline-flex items-center gap-2 bg-blue-100 text-blue-600 px-4 py-2 rounded-full text-sm font-medium">
-              <Star className="w-4 h-4 fill-blue-500 text-blue-500" />
-              <span>Nouveau sur le marché</span>
-            </div>
-
             {/* Main Title */}
             <h1 className="text-4xl lg:text-5xl xl:text-6xl font-bold leading-tight">
               <span className="text-gray-900">Installation &</span>
