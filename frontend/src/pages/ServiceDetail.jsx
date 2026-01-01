@@ -61,8 +61,9 @@ const ServiceDetail = () => {
       <section className={`bg-gradient-to-r ${service.bgGradient} py-16 lg:py-24`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Link 
-            to="/#services" 
+            to="/" 
             className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-6 transition-colors"
+            onClick={() => window.scrollTo(0, 0)}
           >
             <ArrowLeft className="w-4 h-4" />
             Retour aux services
