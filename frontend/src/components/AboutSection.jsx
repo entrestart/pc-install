@@ -64,6 +64,7 @@ const AboutSection = () => {
             {/* CTA Button */}
             <Button 
               className="bg-blue-500 hover:bg-blue-600 text-white font-semibold px-6 py-3 rounded-lg flex items-center gap-2 h-auto transition-all duration-200 mt-6"
+              onClick={goToContact}
             >
               Contactez-nous
               <ArrowRight className="w-5 h-5" />
