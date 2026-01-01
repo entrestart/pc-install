@@ -21,7 +21,7 @@ const Header = () => {
             <div className="w-9 h-9 bg-blue-500 rounded-lg flex items-center justify-center">
               <Monitor className="w-5 h-5 text-white" />
             </div>
-            <span className="text-xl font-bold text-gray-900">TechInstall Pro</span>
+            <span className="text-xl font-bold text-gray-900">PC Install</span>
           </a>
 
           {/* Desktop Navigation */}
