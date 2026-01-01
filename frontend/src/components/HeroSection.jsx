@@ -1,5 +1,5 @@
 import React from 'react';
-import { Star, FileText, ArrowRight, CheckCircle2, Zap, Headphones } from 'lucide-react';
+import { FileText, ArrowRight, CheckCircle2, Zap, Headphones } from 'lucide-react';
 import { Button } from './ui/button';
 
 const HeroSection = () => {
