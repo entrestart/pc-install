@@ -11,6 +11,7 @@ import AboutSection from "./components/AboutSection";
 import BenefitsSection from "./components/BenefitsSection";
 import ContactSection from "./components/ContactSection";
 import Footer from "./components/Footer";
+import ServiceDetail from "./pages/ServiceDetail";
 
 const HomePage = () => {
   return (
@@ -35,6 +36,7 @@ function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/services/:slug" element={<ServiceDetail />} />
         </Routes>
       </BrowserRouter>
       <Toaster position="top-right" richColors />
