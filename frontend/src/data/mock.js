@@ -345,11 +345,11 @@ export const benefits = [
 
 export const contactInfo = {
   phone: "+33 1 23 45 67 89",
-  email: "contact@techinstall.fr",
+  email: "contact@pcinstall.fr",
   hours: {
     weekdays: "Lundi - Vendredi: 9h - 18h",
     saturday: "Samedi: 9h - 12h",
-    emergency: "Urgences: 24/7"
+    emergency: "Urgences: 7j/7"
   }
 };
 
