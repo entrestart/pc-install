@@ -50,7 +50,7 @@ export const services = [
       { question: "Fournissez-vous le matériel ?", answer: "Nous pouvons vous conseiller et commander le matériel adapté à vos besoins, ou intervenir sur vos équipements existants." },
       { question: "Proposez-vous un service sur site ?", answer: "Oui, nous intervenons directement dans vos locaux pour plus de commodité." }
     ],
-    image: "https://images.unsplash.com/photo-1587831990711-23ca6441447b?w=800&h=500&fit=crop&auto=format"
+    image: "/images/service-pc.jpg"
   },
   {
     id: 2,
@@ -100,7 +100,7 @@ export const services = [
       { question: "Pouvez-vous configurer le scan vers email ?", answer: "Oui, nous configurons toutes les fonctionnalités de numérisation selon vos besoins." },
       { question: "Intervenez-vous en cas de panne ?", answer: "Oui, nous proposons également un service de dépannage pour vos imprimantes." }
     ],
-    image: "https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?w=800&h=500&fit=crop&auto=format"
+    image: "/images/service-printer.jpg"
   },
   {
     id: 3,
@@ -150,7 +150,7 @@ export const services = [
       { question: "Ma connexion internet est-elle suffisante ?", answer: "Nous évaluons votre bande passante et recommandons les ajustements nécessaires si besoin." },
       { question: "Puis-je conserver mon numéro actuel ?", answer: "Oui, la portabilité de votre numéro est généralement possible." }
     ],
-    image: "https://images.unsplash.com/photo-1557426272-fc759fdf7a8d?w=800&h=500&fit=crop&auto=format"
+    image: "/images/service-telephony.jpg"
   },
   {
     id: 4,
@@ -200,7 +200,7 @@ export const services = [
       { question: "Comment sécurisez-vous le réseau ?", answer: "Pare-feu, segmentation VLAN, mots de passe forts, mises à jour régulières et monitoring." },
       { question: "Pouvez-vous interconnecter plusieurs sites ?", answer: "Oui, nous mettons en place des solutions VPN site-à-site pour interconnecter vos différents locaux." }
     ],
-    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&h=500&fit=crop&auto=format"
+    image: "/images/service-network.jpg"
   },
   {
     id: 5,
@@ -250,7 +250,7 @@ export const services = [
       { question: "Intervenez-vous à distance ?", answer: "Oui, pour de nombreux problèmes, une intervention à distance est possible et plus rapide." },
       { question: "Que se passe-t-il si vous ne pouvez pas réparer ?", answer: "Si la réparation est impossible, nous vous conseillons sur les solutions alternatives et le remplacement éventuel." }
     ],
-    image: "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=800&h=500&fit=crop&auto=format"
+    image: "/images/service-support.jpg"
   },
   {
     id: 6,
@@ -300,7 +300,7 @@ export const services = [
       { question: "La maintenance inclut-elle le dépannage ?", answer: "Les contrats Pro et Premium incluent un quota d'heures de dépannage." },
       { question: "Puis-je résilier mon contrat ?", answer: "Oui, nos contrats sont sans engagement avec un préavis d'un mois." }
     ],
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=500&fit=crop&auto=format"
+    image: "/images/service-maintenance.jpg"
   }
 ];
 
