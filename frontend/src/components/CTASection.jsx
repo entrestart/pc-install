@@ -33,13 +33,12 @@ const CTASection = () => {
           </Button>
           
           {showPhone ? (
-            <a 
-              href={`tel:${contactInfo.phone}`}
-              className="border-2 border-white bg-white text-blue-600 font-semibold px-6 py-3 rounded-full flex items-center gap-2 h-auto transition-all duration-200 hover:bg-blue-50"
+            <span 
+              className="border-2 border-white bg-white text-blue-600 font-semibold px-6 py-3 rounded-full flex items-center gap-2 h-auto select-all cursor-default"
             >
               <Phone className="w-5 h-5" />
               {contactInfo.phone}
-            </a>
+            </span>
           ) : (
             <Button 
               variant="outline"
